@@ -1,0 +1,22 @@
+import NonClassGWWSpectral
+
+#print axioms NonClassGWWSpectral.cayley_rayleigh_cancellation
+#print axioms NonClassGWWSpectral.resolvent_rayleigh_cancellation
+#print axioms NonClassGWWSpectral.neg_dim_duality_cayley
+#print axioms NonClassGWWSpectral.sp_rational_crossing_threshold
+#print axioms NonClassGWWSpectral.sp_crossing_boundary_four_thirds
+#print axioms NonClassGWWSpectral.sp_cayley_beats_linear_trace_at_four_thirds
+#print axioms NonClassGWWSpectral.daleckii_krein_rational_param
+#print axioms NonClassGWWSpectral.sp_casimir_ordering_inversion
+#print axioms NonClassGWWSpectral.daleckii_krein_eigenvalue_ratio
+#print axioms NonClassGWWSpectral.arc_lower_bound_brackets
+#print axioms NonClassGWWSpectral.arc_lower_bound_continuity_at_two
+#print axioms NonClassGWWSpectral.two_by_two_block_nonneg
+#print axioms NonClassGWWSpectral.bn_std_casimir_lambda_n
+#print axioms NonClassGWWSpectral.bn_std_qes_trace_cancellation
+#print axioms NonClassGWWSpectral.bn_std_intertwiner_obstruction_zero
+#print axioms NonClassGWWSpectral.bn_std_liouville_constant_cancellation
+#print axioms NonClassGWWSpectral.bn_std_liouville_numerator_identity
+#print axioms NonClassGWWSpectral.bn_std_exceeds_adj_floor_all_n_ge_2
+#print axioms NonClassGWWSpectral.critical_window_ordering
+#print axioms NonClassGWWSpectral.bn_std_asymptotic_kink

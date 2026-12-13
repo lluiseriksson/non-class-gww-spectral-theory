@@ -1,0 +1,40 @@
+name: Verify Cycle 46 (Zero-Float, Lean 4.36.0, Pytest)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy scipy sympy mpmath pytest
+
+      - name: Run zero-float 65-digit interval verifier (AST=(0,0,0), read-only byte-identical check)
+        run: python scripts/verify_zero_float.py --check
+
+      - name: Run pytest suite (-W error)
+        env:
+          OMP_NUM_THREADS: "1"
+          OPENBLAS_NUM_THREADS: "1"
+        run: pytest -W error -v tests/test_cycle46.py
+
+      - name: Install elan and build Lean 4.36.0 proofs
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd lean
+          lake build
+          lake env lean AuditAxioms.lean
